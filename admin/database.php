@@ -227,7 +227,8 @@ switch ($op) {
             . ' WHERE `' . $primaryKey . '` = '
             . $xoopsDB->quote($primaryValue);
 
-        if (!$xoopsDB->exec($sql)) {
+        $affectedRows = $xoopsDB->exec($sql);
+        if (false === $affectedRows) {
             throw new \RuntimeException('Database update failed');
         }
 
