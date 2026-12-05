@@ -175,7 +175,7 @@ switch ($op) {
     case 'save':
         // Security Check
         if (!$GLOBALS['xoopsSecurity']->check()) {
-            \redirect_header('article.php', 3, \implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
+            \redirect_header('database.php', 3, \implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
         }
         global $xoopsDB;
 
