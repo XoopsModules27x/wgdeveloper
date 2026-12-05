@@ -21,17 +21,17 @@ declare(strict_types=1);
  * @author       Goffy - Wedega Webdesign Gabor - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
-use XoopsModules\Wgdeveloper\Common;
+use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__) . '/preloads/autoloader.php';
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 // Template Index
 $templateMain = 'wgdeveloper_admin_index.tpl';
 
 // Upload Folders
 $folder = [];
-$configurator = new Common\Configurator();
+$configurator = new Common\Configurator($helper->path());
 if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
     foreach (\array_keys($configurator->uploadFolders) as $i) {
         $folder[] = $configurator->uploadFolders[$i];
@@ -49,4 +49,4 @@ if ($folder) {
 $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('index.php'));
 $GLOBALS['xoopsTpl']->assign('index', $adminObject->renderIndex());
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -21,9 +21,9 @@ declare(strict_types=1);
  * @author       Goffy - Wedega Webdesign Gabor - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $templateMain = 'wgdeveloper_admin_about.tpl';
 $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('about.php'));
 $adminObject->setPaypal();
 $GLOBALS['xoopsTpl']->assign('about', $adminObject->renderAbout(false));
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

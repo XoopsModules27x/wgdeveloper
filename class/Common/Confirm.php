@@ -67,7 +67,7 @@ class Confirm
      * @public function getFormConfirm
      * @return \XoopsThemeForm
      */
-    public function getFormConfirm()
+    public function getFormConfirm(): \XoopsThemeForm
     {
         //in order to be accessable from user and admin area this should be place in language common.php
         if (!\defined('_CO_WGDEVELOPER_DELETE_CONFIRM')) {

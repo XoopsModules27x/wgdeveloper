@@ -20,6 +20,8 @@ namespace XoopsModules\Wgdeveloper;
  */
 //\defined('XOOPS_ROOT_PATH') || die('Restricted access');
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * Class Helper
  */
@@ -55,7 +57,7 @@ class Helper extends \Xmf\Module\Helper
     /**
      * @return string
      */
-    public function getDirname()
+    public function getDirname(): string
     {
         return $this->dirname;
     }

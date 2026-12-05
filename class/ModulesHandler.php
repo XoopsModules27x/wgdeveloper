@@ -24,6 +24,8 @@ namespace XoopsModules\Wgdeveloper;
  * @author       Goffy - Wedega Webdesign Gabor - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgdeveloper;
 
 
@@ -45,7 +47,7 @@ class ModulesHandler
      *
      * @return \XoopsSimpleForm
      */
-    public function getFormModules($modId, $modulesArr)
+    public function getFormModules($modId, $modulesArr): \XoopsSimpleForm
     {
         $action = $_SERVER['REQUEST_URI'];
         // Get Theme Form

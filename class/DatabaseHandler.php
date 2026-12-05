@@ -24,6 +24,8 @@ namespace XoopsModules\Wgdeveloper;
  * @author       Goffy - Wedega Webdesign Gabor - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgdeveloper;
 
 
@@ -51,7 +53,7 @@ class DatabaseHandler
      * @return \XoopsSimpleForm
      * @throws \Exception
      */
-    public function getFormDbTables(string $tableId)
+    public function getFormDbTables(string $tableId): \XoopsSimpleForm
     {
         $action = $_SERVER['REQUEST_URI'];
         // Get Simple Form
@@ -81,7 +83,7 @@ class DatabaseHandler
      * @param array  $data
      * @return \XoopsThemeForm
      */
-    public function getFormEdit(string $tableName, string $primaryKey, string $primaryValue, array $data)
+    public function getFormEdit(string $tableName, string $primaryKey, string $primaryValue, array $data): \XoopsThemeForm
     {
         $action = $_SERVER['REQUEST_URI'];
         // Get Theme Form
@@ -127,7 +129,7 @@ class DatabaseHandler
      * @param string $defaultSql
      * @return \XoopsSimpleForm
      */
-    public function getFormSQL(string $tableName, string $defaultSql)
+    public function getFormSQL(string $tableName, string $defaultSql): \XoopsSimpleForm
     {
 
         $action = $_SERVER['REQUEST_URI'];
@@ -152,7 +154,7 @@ class DatabaseHandler
      * @return array
      * @throws \Exception
      */
-    public function getDbTables()
+    public function getDbTables(): array
     {
         global $xoopsDB;
 
@@ -173,7 +175,7 @@ class DatabaseHandler
      * @param string $tableName
      * @return array
      */
-    function getTableColumns(string $tableName)
+    function getTableColumns(string $tableName): array
     {
         global $xoopsDB;
 
@@ -206,7 +208,7 @@ class DatabaseHandler
      * @param int    $offset     Offset for pagination
      * @return array ['columns' => array, 'rows' => array]
      */
-    function getTableData(string $tableName, int $limit = 0, int $offset = 0)
+    function getTableData(string $tableName, int $limit = 0, int $offset = 0): array
     {
         global $xoopsDB;
 
@@ -323,10 +325,8 @@ class DatabaseHandler
         }
 
         // Validate update column names
-        foreach (array_keys($data) as $column) {
-            if (!in_array($column, $validColumns, true)) {
-                return false;
-            }
+        if (array_any(array_keys($data), fn($column) => !in_array($column, $validColumns, true))) {
+            return false;
         }
 
         // Build SET clause

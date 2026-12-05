@@ -24,6 +24,8 @@ namespace XoopsModules\Wgdeveloper;
  * @author       Goffy - Wedega Webdesign Gabor - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * Interface  Constants
  */

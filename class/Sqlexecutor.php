@@ -12,6 +12,8 @@ namespace XoopsModules\Wgdeveloper;
  */
 
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 final class SqlExecutor
 {
     /**
@@ -54,7 +56,7 @@ final class SqlExecutor
                 // Execute the SELECT query using the XOOPS DB layer.
                 $result = $db->query($sql);
 
-                if ($result === false) {
+                if (!$db->isResultSet($result)) {
                     return self::dbError($db);
                 }
 

@@ -28,7 +28,7 @@ use XoopsModules\Wgdeveloper\{
     SqlValidator
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $tableName = Request::getString('table_name', '--');
@@ -133,7 +133,7 @@ switch ($op) {
             . $xoopsDB->quote((string)$primaryValue);
 
         $result = $xoopsDB->query($sql);
-        if (!$xoopsDB->isResultSet($result) || !$result instanceof \mysqli_result) {
+        if (!$xoopsDB->isResultSet($result)) {
             throw new \RuntimeException('Database query failed');
         }
 
@@ -173,6 +173,10 @@ switch ($op) {
         break;
 
     case 'save':
+        // Security Check
+        if (!$GLOBALS['xoopsSecurity']->check()) {
+            \redirect_header('database.php', 3, \implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
+        }
         global $xoopsDB;
 
         $primaryKey   = Request::getString('primary_key', '', 'POST');
@@ -223,7 +227,8 @@ switch ($op) {
             . ' WHERE `' . $primaryKey . '` = '
             . $xoopsDB->quote($primaryValue);
 
-        if (!$xoopsDB->query($sql)) {
+        $affectedRows = $xoopsDB->exec($sql);
+        if (false === $affectedRows) {
             throw new \RuntimeException('Database update failed');
         }
 
@@ -305,7 +310,7 @@ switch ($op) {
 }
 $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('database.php'));
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
 
 
 /**
