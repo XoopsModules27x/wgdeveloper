@@ -1,4 +1,8 @@
 <?php declare(strict_types=1);
+/**
+ * @copyright   XOOPS Project (https://xoops.org)
+ * @license     GPL-2.0-or-later (https://www.gnu.org/licenses/gpl-2.0.html)
+ */
 
 /**
  * @see https://www.php-fig.org/psr/psr-4/examples/
@@ -27,7 +31,7 @@ spl_autoload_register(
         $file = $baseDir . \str_replace('\\', '/', $relativeClass) . '.php';
 
         // if the file exists, require it
-        if (\file_exists($file)) {
+        if (\file_exists($file) && is_file($file)) {
             require $file;
         }
     }

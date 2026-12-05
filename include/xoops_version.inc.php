@@ -21,6 +21,8 @@
  * @return int
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 function wgdeveloperReturnBytes($val): int
 {
 

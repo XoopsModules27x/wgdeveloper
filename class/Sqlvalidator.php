@@ -2,6 +2,8 @@
 
 namespace XoopsModules\Wgdeveloper;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * XOOPS SQL Validator
  *
@@ -80,7 +82,7 @@ final class SqlValidator
          * PREPARE parses the SQL statement but does not execute
          * the underlying SELECT, INSERT, UPDATE, or DELETE.
          */
-        $prepareSql = "PREPARE {$statementName} FROM '{$preparedSql}'";
+        $prepareSql = "PREPARE $statementName FROM '$preparedSql'";
 
         $result = self::query($db, $prepareSql);
 
@@ -188,7 +190,7 @@ final class SqlValidator
     {
         try {
             $db->query(
-                "DEALLOCATE PREPARE {$statementName}"
+                "DEALLOCATE PREPARE $statementName"
             );
         } catch (\Throwable) {
             // Ignore cleanup errors.

@@ -19,8 +19,10 @@
  * @author         Wedega - Email:<webmaster@wedega.com> - Website:<https://wedega.com> XOOPS Project (www.xoops.org) $
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgdeveloper;
-use XoopsModules\Wgdeveloper\Common;
+use Xoops\ModuleTools\Common;
 
 /**
  * @param \XoopsModule $module
@@ -53,7 +55,7 @@ function xoops_module_install_wgdeveloper(\XoopsModule $module)
     /** @var Common\Configurator $configurator */
     $helper       = Wgdeveloper\Helper::getInstance();
     $utility      = new Wgdeveloper\Utility();
-    $configurator = new Common\Configurator();
+    $configurator = new Common\Configurator($helper->path());
 
     // Load language files
     $helper->loadLanguage('admin');

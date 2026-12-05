@@ -27,7 +27,9 @@ declare(strict_types=1);
  * @return void
  */
 
-function wgdeveloperMetaKeywords($content)
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
+function wgdeveloperMetaKeywords($content): void
 {
     global $xoopsTpl, $xoTheme;
     $myts = MyTextSanitizer::getInstance();
@@ -45,7 +47,7 @@ function wgdeveloperMetaKeywords($content)
  * @return void
  */
  
-function wgdeveloperMetaDescription($content)
+function wgdeveloperMetaDescription($content): void
 {
     global $xoopsTpl, $xoTheme;
     $myts = MyTextSanitizer::getInstance();

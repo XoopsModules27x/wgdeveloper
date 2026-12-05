@@ -26,7 +26,7 @@ use XoopsModules\Wgdeveloper;
 use XoopsModules\Wgdeveloper\Constants;
 use XoopsModules\Wgdeveloper\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $templateMain = 'wgdeveloper_admin_checklang.tpl';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
@@ -178,7 +178,7 @@ switch ($op) {
         break;
 }
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
 
 function getUserDefinedConstants()
 {
